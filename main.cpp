@@ -6,11 +6,23 @@
 using namespace std;
 
 
+void print_array(int* arr, int arr_size);
+void bubble_sort(int* arr, int arr_size);
 int digits(int n);
 int** allocate_matrix(int rows, int cols);
 void free_matrix(int** arr, int rows, int cols);
 void print_matrix(int** arr, int rows, int cols);
 void populate_matrix(int** arr, int rows, int cols);
+
+
+string dbg_str_arr(int* arr, int arr_size) {
+    string res = "";
+
+    for (int i=0; i<arr_size; i++) {
+        res += to_string(arr[i]) + " ";
+    }
+    return res;
+}
 
 
 int digits(int n) {
@@ -75,6 +87,29 @@ void populate_matrix(int** arr, int rows, int cols) {
             cout << "Enter value for cell [" << r+1 << ", " << c+1 << "]: ";
             cin >> tmp;
             arr[r][c] = tmp;
+        }
+    }
+}
+
+
+void print_array(int* arr, int arr_size) {
+    for (int i=0; i<arr_size; i++) {
+        cout << arr[i] << " ";
+    }
+    cout << "\n";
+}
+
+
+void bubble_sort(int* arr, int arr_size) {
+    int tmp;
+
+    for (int i=0; i<arr_size; i++) {
+        for (int j=0; j<arr_size-i-1; j++) {
+            if (arr[j+1] < arr[j]) {
+                tmp = arr[j+1];
+                arr[j+1] = arr[j];
+                arr[j] = tmp;
+            }
         }
     }
 }
@@ -307,7 +342,7 @@ void task_7(void) {
 
 
 void task_8(void) {
-    int dims;
+    int dims, tmp;
 
     cout << "Enter matrix dimensions: ";
     cin >> dims;
@@ -333,28 +368,60 @@ void task_8(void) {
     // multiply matrices
     for (int r=0; r<dims; r++) {
         for (int c=0; c<dims; c++) {
-            product_matrix[r][c] = arr1[r][c] + arr2[r][c];
+            tmp = 0;
+            for (int i=0; i<dims; i++) {
+                tmp += arr1[r][i] * arr2[i][c];
+            }
+            product_matrix[r][c] = tmp;
         }
     }
-    cout << "Sum:\n";
+    cout << "Dot product:\n";
     print_matrix(product_matrix, dims, dims);
 
     free_matrix(arr1, dims, dims);
     free_matrix(arr2, dims, dims);
     free_matrix(product_matrix, dims, dims);
-
 }
 
 
 void task_9(void) {
+    int dims, diag_sum;
+    cout << "Enter matrix dimensions: ";
+    cin >> dims;
 
+    int** arr = allocate_matrix(dims, dims);
 
+    cout << "Populate matrix\n";
+    populate_matrix(arr, dims, dims);
+    cout << "\n";
+
+    print_matrix(arr, dims, dims);
+    cout << "\n";
+
+    diag_sum = 0;
+    for (int i=0; i<dims; i++) {
+        diag_sum += arr[i][i];
+    }
+
+    cout << "Diagonal sum: " << diag_sum << endl;
 }
 
 
 void task_10(void) {
+    const int arr_size = 10;
+    int tmp;
+    int arr[arr_size];
 
+    for (int i=0; i<arr_size; i++) {
+        cout << "Enter " << i+1 << ". value: ";
+        cin >> tmp;
+        arr[i] = tmp;
+    }
+    cout << "\n";
+    print_array(arr, arr_size);
 
+    bubble_sort(arr, arr_size);
+    print_array(arr, arr_size);
 }
 
 
@@ -365,7 +432,10 @@ int main(void) {
     //task_4();
     //task_5();
     //task_6();
-    task_7();
+    //task_7();
+    //task_8();
+    //task_9();
+    task_10();
 
     return 0;
 }
