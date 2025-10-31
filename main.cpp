@@ -15,16 +15,6 @@ void print_matrix(int** arr, int rows, int cols);
 void populate_matrix(int** arr, int rows, int cols);
 
 
-string dbg_str_arr(int* arr, int arr_size) {
-    string res = "";
-
-    for (int i=0; i<arr_size; i++) {
-        res += to_string(arr[i]) + " ";
-    }
-    return res;
-}
-
-
 int digits(int n) {
     int res = 1;
     int tmp = 10;
